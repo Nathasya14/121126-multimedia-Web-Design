@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POLAR — Into the Arctic</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+ <div class="brand"><div class="brand-mark">❄</div> POLAR<span style="color:#3a9acb">.</span></div>
+ <div class="navlinks"><a href="#discover">Discover</a><a href="#arctic">The Arctic</a><a href="#facts">Fun facts</a><a href="#quiz">Quiz</a></div>
+ <div class="nav-actions"><button class="pill" onclick="showSaved()">♡ <span id="savedNav">0</span> saved</button><button class="pill primary" onclick="document.querySelector('#discover').scrollIntoView()">Explore ↓</button><button class="pill menu" onclick="document.querySelector('#discover').scrollIntoView()">☰</button></div>
+</nav>
+<header class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow">❄ Welcome to the Arctic</div>
+  <h1>Meet the<br><span>Polar Bear.</span></h1>
+  <p>Majestic, powerful, and perfectly adapted to the ice. Discover the secret life of the Arctic's most iconic animal.</p>
+  <div class="hero-buttons"><button class="cta" onclick="document.querySelector('#discover').scrollIntoView({behavior:'smooth'})">Start exploring&nbsp; →</button><button class="cta light" onclick="saveItem('Welcome to Polar World','A journey into the amazing world of polar bears.')">♡ Save this page</button></div>
+ </div>
+ <div class="hero-note">A little world of ice & wonder ✨</div>
+</header>
+<main>
+<section class="wrap" id="discover">
+ <div class="intro"><div><div class="kicker">Your Arctic adventure</div><h2>Discover their world</h2></div><p>From icy oceans to incredible survival skills, there's so much to learn about these remarkable animals.</p></div>
+ <div class="topic-grid">
+  <article class="topic"><div class="emoji">🐾</div><h3>Meet the bears</h3><p>Learn about their size, fur, paws, and amazing adaptations.</p><button onclick="showInfo('Meet the bears','Polar bears are the largest living bear species. Their thick fur and a layer of fat help keep them warm in the Arctic.')">Explore more →</button></article>
+  <article class="topic"><div class="emoji">🧊</div><h3>Arctic home</h3><p>Explore the sea ice and regions where polar bears live.</p><button onclick="showInfo('Arctic home','Polar bears live in the Arctic, across areas of Canada, Greenland, Norway, Russia, and the United States (Alaska).')">Explore more →</button></article>
+  <article class="topic"><div class="emoji">🐟</div><h3>What they eat</h3><p>Discover how polar bears hunt and find their food.</p><button onclick="showInfo('What they eat','Seals are the main food source for polar bears. Sea ice gives them a platform from which to hunt.')">Explore more →</button></article>
+  <article class="topic"><div class="emoji">🌱</div><h3>Protect their home</h3><p>Understand the challenges they face and how to help.</p><button onclick="showInfo('Protect their home','Climate change is reducing Arctic sea ice. Reducing emissions and supporting conservation helps protect their future.')">Explore more →</button></article>
+ </div>
+</section>
+<section class="wrap feature" id="arctic">
+ <div class="feature-image"><div class="image-tag">❄ Life on the sea ice</div></div>
+ <div class="feature-copy"><div class="kicker">Built for the cold</div><h2>Nature's ultimate Arctic survivor.</h2><p>Polar bears have wide paws that help them walk on snow and swim through cold water. Their fur looks white, but each hair is actually transparent and helps trap warmth.</p><div class="stat-row"><div class="stat"><strong>🐾</strong><span>Wide, furry paws</span></div><div class="stat"><strong>🌊</strong><span>Powerful swimmers</span></div><div class="stat"><strong>❄</strong><span>Thick insulating fur</span></div></div></div>
+</section>
+<section class="fact-band" id="facts"><div class="wrap fact-inner"><div><div class="kicker" style="color:#9cddff">Tiny facts, big wonder</div><h2>Did you know?</h2><p>Every polar bear has special features that help it survive in one of the world's coldest environments. Save the facts you love and revisit them anytime.</p></div><div class="fact-list">
+ <div class="fact"><span>💡</span><span>Polar bears have black skin beneath their fur.</span><button aria-label="Save fact" onclick="saveItem('Black skin','Polar bears have black skin beneath their fur.')">♡</button></div>
+ <div class="fact"><span>🏊</span><span>They are excellent long-distance swimmers.</span><button aria-label="Save fact" onclick="saveItem('Strong swimmers','Polar bears are excellent long-distance swimmers.')">♡</button></div>
+ <div class="fact"><span>👃</span><span>Their sense of smell is incredibly powerful.</span><button aria-label="Save fact" onclick="saveItem('Powerful smell','Polar bears have an incredibly powerful sense of smell.')">♡</button></div>
+ </div></div></section>
+<section class="wrap quiz" id="quiz"><div><div class="kicker">Play & learn</div><h2>Arctic brain freeze? 🧠</h2><p>Take this mini quiz and see how much you know about polar bears. Your score is saved on this device.</p><div class="saved-count">🏆 Best score: <span id="bestScore">0</span>/3</div></div><div class="quiz-box"><div class="kicker">Question <span id="qNum">1</span> of 3</div><h3 id="question" style="font-size:1.25rem">What is the main food of polar bears?</h3><div class="answers" id="answers"><button class="answer" onclick="answer(0)">Fish only</button><button class="answer" onclick="answer(1)">Seals</button><button class="answer" onclick="answer(2)">Berries</button><button class="answer" onclick="answer(3)">Penguins</button></div><div class="quiz-status" id="quizStatus">Choose your answer!</div><button class="pill primary" id="nextBtn" style="display:none;margin-top:12px" onclick="nextQuestion()">Next question →</button></div></section>
+<section class="wrap save-strip"><div><h3>Keep your Arctic discoveries ✨</h3><p>Save your favorite facts and find them here whenever you come back on this browser.</p></div><div class="saved-count" id="savedCount">♡ 0 saved items</div><button class="cta" onclick="showSaved()">View saved items →</button></section>
+</main>
+<footer><div><div class="brand">❄ POLAR.</div><p>Explore • Learn • Protect</p></div><div><strong>Small steps. Big impact.</strong><p>Let's help protect the Arctic and its wildlife. 💙</p></div><div style="font-size:.8rem;color:#b9d7e9">© 2026 POLAR — An Arctic learning project</div></footer>
+<div class="toast" id="toast"></div>
+<script src="script.js" defer></script>
+</body>
+</html>
